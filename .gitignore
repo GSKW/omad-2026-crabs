@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.xdv
+report/tables.tex
+report/main.pdf
+report/author.local.tex
+*.zip
