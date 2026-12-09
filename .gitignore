@@ -9,7 +9,7 @@ __pycache__/
 *.out
 *.toc
 *.xdv
-report/tables.tex
+report/_tables.tex
 report/main.pdf
 report/author.local.tex
 *.zip

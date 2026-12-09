@@ -1,0 +1,7 @@
+item,value
+B,20000
+seed,42
+low_cluster,1
+high_cluster,3
+nearest_cluster,2
+discarded,0

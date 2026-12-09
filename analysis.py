@@ -194,8 +194,10 @@ def clustering(data, z, scores):
             ax.scatter(*scores[labels == label].T, s=21, alpha=0.75,
                        marker=markers[label - 1], label=str(label))
         ax.set(xlabel="ГК 1 (z-scoring)", ylabel="ГК 2 (z-scoring)")
-        ax.legend(title="Кластер", ncol=k, loc="upper center", frameon=False)
-        ax.margins(y=0.19)
+        ax.legend(title="Кластер", ncol=k, loc="lower center",
+                  bbox_to_anchor=(0.5, 1.01), frameon=False,
+                  columnspacing=0.7, handletextpad=0.25)
+        ax.margins(y=0.10)
         finish_figure(f"a3_k{k}", fig)
     save("a3_quality", pd.DataFrame(quality, columns=[
         "K", "best_seed", "WSS", "explained_share",
