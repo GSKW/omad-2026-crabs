@@ -11,5 +11,4 @@ __pycache__/
 *.xdv
 report/_tables.tex
 report/main.pdf
-report/author.local.tex
 *.zip
