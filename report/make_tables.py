@@ -76,7 +76,6 @@ for k, word in ((3, 'Three'), (7, 'Seven')):
     rows('Cluster' + word + 'Deviations', [[i, *(number(entry[col], 1) for col in features)]
                                            for i, entry in deviations.iterrows()])
     define('Cluster' + word + 'Share', number(100 * quality.at[k, 'explained_share']))
-    define('Cluster' + word + 'Start', str(int(quality.at[k, 'best_seed']) + 1))
 rows('ClusterOverallMean', [['Вся таблица', len(crabs), *(number(crabs[col].mean()) for col in features)]])
 
 thresholds = pd.read_csv(project / 'results' / 'a4_thresholds.csv')
@@ -101,8 +100,8 @@ rows('ContingencyMetrics', [[label, *(number(contingency.at[key, col], 6 if col 
                             for key, label in [('size', r'$x_1/x_2$'), ('shape', r'$x_1/x_3$')]])
 
 choices = load('a5_choices')['value']
-for command, key in [('BootReplicates', 'B'), ('BootSeed', 'seed'), ('BootDropped', 'discarded'),
-                     ('BootLow', 'low_cluster'), ('BootHigh', 'high_cluster'), ('BootNear', 'nearest_cluster')]:
+define('BootReplicates', f"{int(choices['B']):,}".replace(',', r'\,'))
+for command, key in [('BootLow', 'low_cluster'), ('BootHigh', 'high_cluster'), ('BootNear', 'nearest_cluster')]:
     define(command, str(int(choices[key])))
 
 intervals = load('a5_intervals')

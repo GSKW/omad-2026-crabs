@@ -36,6 +36,3 @@ python make_tables.py
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 cp main.pdf ../report.pdf
 ```
-
-ФИО и группу для личной копии отчёта можно указать в `report/author.tex` перед сборкой.
-Сведения об использовании Codex приведены в разделе «Описание применения генеративной модели» отчёта.
